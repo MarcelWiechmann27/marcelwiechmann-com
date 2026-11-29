@@ -1,31 +1,45 @@
-# marcelwiechmann.com – komplettes Paket für GitHub und Vercel
+# marcelwiechmann.com – Deploy-Paket für Vercel
 
-## Inhalt
-- `index.html` – die Startseite (DE/EN). Alle Bilder liegen jetzt als Dateien in `img/`, die Seite lädt dadurch deutlich schneller.
-- `webseitencheck.html` – die Seite unter /webseitencheck (jetzt für Google freigegeben, mit eigener Beschreibung und Vorschaubild)
-- `impressum.html`, `datenschutz.html` – Pflichtseiten (bewusst `noindex`)
-- `404.html` – eigene Fehlerseite
-- `api/check.js`, `api/contact.js`, `lib/` – Server-Funktionen (Webseiten-Check mit KI und PageSpeed, Kontaktformular, E-Mail über Resend)
-- `img/`, `wc-assets/` – Bilder; `og.jpg` – Vorschaubild für Social Media und Google
-- `favicon.ico`, `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` – Favicons
-- `sitemap.xml`, `robots.txt` – für Google
-- `vercel.json` – saubere URLs, Weiterleitungen, Sicherheits- und Cache-Header, 60 Sekunden Laufzeit für den Check
+## Enthalten
+- `index.html` – die Startseite (One-Pager, zweisprachig DE/EN)
+- `datenschutz.html` – Datenschutzerklärung
+- `impressum.html` – Impressum
+- `vercel.json` – saubere URLs (z. B. /datenschutz statt /datenschutz.html) + 301-Weiterleitungen alter Seiten
+- `robots.txt` – erlaubt Suchmaschinen-Crawling, verweist auf die Sitemap
+- `sitemap.xml` – listet die drei echten Seiten für Google
+- `api/contact.js` – Serverless-Funktion, die das Kontaktformular über Resend verschickt
 
-## Einrichtung (einmalig)
-1. **Resend:** Domain marcelwiechmann.com ist dort verifiziert (SPF/DKIM). Absender ist `check@marcelwiechmann.com`.
-2. **Vercel → Projekt → Settings → Environment Variables** (Production) anlegen:
-   - `RESEND_API_KEY` – Pflicht. Ohne ihn zeigt der Check "gerade nicht verfügbar".
-   - `ANTHROPIC_API_KEY` – für die Bewertung von Botschaft, Handlungsaufforderung und Vertrauen. Ohne ihn gibt es nur eine grobe Einschätzung.
-   - `PAGESPEED_API_KEY` – empfohlen (kostenlos, Google Cloud Console → "PageSpeed Insights API"). Ohne Schlüssel wird die Messung von Google oft gedrosselt.
-   - Optional: `ANTHROPIC_MODEL` (Standard `claude-haiku-5-5`), `LEAD_TO` (Standard hello@marcelwiechmann.com), `MAIL_FROM` (Standard `Marcel Wiechmann <check@marcelwiechmann.com>`).
-3. Danach neu deployen, damit die Variablen greifen.
-4. **Kosten begrenzen:** In der Anthropic-Konsole ein monatliches Limit setzen. In Vercel unter Firewall eine Rate-Limit-Regel für `/api/check` anlegen (zum Beispiel 10 Anfragen pro Stunde und IP).
+## SEO: alte, bereits bei Google indexierte Seiten
+Die alte Seite hatte u. a. diese Google-indexierten URLs:
+- marcelwiechmann.com/ (alte DVM-Startseite)
+- marcelwiechmann.com/7tage/ (7-Tage-AI-Challenge)
+- marcelwiechmann.com/Branding/ (Branding Check)
 
-## Deployment
-Im Vercel-Projekt ein neues Deployment mit dem entpackten Ordner per Drag-and-drop. Kein Build-Command nötig.
+`vercel.json` leitet diese drei (plus ein paar nahe Varianten wie /dvm, /checkliste) automatisch per 301 auf die neue Startseite "/" weiter. Das verhindert "Seite nicht gefunden"-Fehler bei Besuchern, die über alte Google-Treffer kommen, und überträgt die bisherige Linkkraft auf die neue Seite, statt sie zu verlieren.
 
-## Vor dem Livegang prüfen
-- `webseitencheck.html` enthält `noindex`. Die Zeile entfernen, wenn die Seite bei Google auftauchen darf.
-- Mit einer echten Webseite und deiner eigenen E-Mail-Adresse einmal durchtesten (Bericht und Lead-Hinweis kommen an).
-- Datenschutz-Abschnitt "Webseiten-Check" lesen: Speicherdauer (6 Monate) und Anbieter müssen zu dir passen. Mit Resend, Anthropic, Google und Vercel brauchst du Auftragsverarbeitungsverträge, die sich in den jeweiligen Konten per Klick abschließen lassen.
-- Das Kontaktformular der Startseite läuft weiter über mailto, unverändert.
+Falls in der Google Search Console (Property marcelwiechmann.com) noch weitere alte URLs auftauchen, kannst du mir die Liste schicken – dann ergänze ich die Weiterleitungen.
+
+## Nach dem Hochladen: in der Google Search Console
+1. In der Search Console die neue Sitemap einreichen: `https://www.marcelwiechmann.com/sitemap.xml`
+2. Unter "Entfernungen" bzw. per "URL-Prüfung" für die alten URLs (z. B. /7tage/, /Branding/) eine erneute Indexierung anstoßen, damit Google die 301-Weiterleitung zeitnah übernimmt.
+
+## Kontaktformular / Resend
+Das Formular ruft `/api/contact` per fetch auf (kein mailto mehr).
+
+Bei Vercel unter **Settings → Environment Variables**:
+- `RESEND_API_KEY` = dein API-Key von resend.com (für "Production" setzen)
+
+Bei Resend:
+- Domain `marcelwiechmann.com` muss dort als "Verified" angezeigt werden.
+- Die Absenderadresse in `api/contact.js` (aktuell `kontakt@marcelwiechmann.com`) muss zu dieser verifizierten Domain passen.
+
+## Deployment (in 2 Minuten)
+1. Auf vercel.com einloggen.
+2. "Add New… → Project" → diesen Ordner (bzw. das entpackte ZIP) hochladen. Kein Build-Command nötig, "Other" reicht.
+3. Environment Variable `RESEND_API_KEY` setzen, danach einmal neu deployen.
+4. Eigene Domain unter Project → Settings → Domains verbinden.
+5. Analytics im Vercel-Dashboard unter "Analytics" aktivieren (Script ist bereits in allen drei HTML-Dateien eingebaut).
+
+## Sonst noch offen
+- YouTube-Video-IDs: Falls noch Platzhalter-Links auf den Kanal statt auf einzelne Videos zeigen, in `index.html` bei `data-video=""` die jeweilige YouTube-Video-ID eintragen.
+- Bilder sind aktuell direkt in `index.html` eingebettet (Base64), daher die Dateigröße (~4 MB). Funktioniert, lädt aber langsamer als mit separaten Bilddateien.

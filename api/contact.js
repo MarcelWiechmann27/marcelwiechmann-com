@@ -25,9 +25,8 @@ module.exports = async (req, res) => {
       return;
     }
 
-    const hatThemen = Array.isArray(themen) && themen.length > 0;
-    if (!name || !email || (!nachricht && !hatThemen)) {
-      res.status(400).json({ error: 'Bitte Name, E-Mail und ein Thema oder eine Nachricht angeben.' });
+    if (!name || !email || !nachricht) {
+      res.status(400).json({ error: 'Bitte Name, E-Mail und Nachricht ausfüllen.' });
       return;
     }
 
@@ -45,7 +44,7 @@ module.exports = async (req, res) => {
         to: ['hello@marcelwiechmann.com'],
         reply_to: email,
         subject: `Anfrage über marcelwiechmann.com – ${name}`,
-        text: `Name: ${name}\nE-Mail: ${email}${telText}${themenText}\n\n${nachricht || '(keine Nachricht, nur Themenauswahl)'}`,
+        text: `Name: ${name}\nE-Mail: ${email}${telText}${themenText}\n\n${nachricht}`,
       }),
     });
 
