@@ -47,15 +47,49 @@ h1 span{display:block;color:var(--or)}
 .btn.yt small{font-size:13px}
 .foot{margin-top:16px;font-size:11px;color:#8a8a8a;text-align:center;letter-spacing:.04em}
 @media (max-height:700px){.btn{min-height:52px}.btn.primary{min-height:58px}.btn.yt{min-height:62px}.tag{margin-top:12px;margin-bottom:14px}.claim{margin-top:10px}.foot{display:none}}
+
+/* ===== MOTION ===== */
+:root{--e:cubic-bezier(.22,1,.36,1)}
+.bg{overflow:hidden;background:#0a0a0a}
+.bg::before{content:"";position:absolute;inset:-6%;background:url(/hi/bg.webp) center top/cover no-repeat;animation:kb 22s ease-in-out infinite alternate;will-change:transform}
+.bg{background-image:none}
+@keyframes kb{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.13) translate3d(-1.5%,-1.5%,0)}}
+.orb{position:fixed;z-index:0;width:70vmax;height:70vmax;left:50%;top:-18vmax;margin-left:-35vmax;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,106,0,.20),transparent 70%);animation:orb 9s ease-in-out infinite alternate}
+@keyframes orb{from{opacity:.55;transform:translateY(0) scale(1)}to{opacity:1;transform:translateY(6vmax) scale(1.12)}}
+h1 .ln,.claim .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .ln>i,.claim .ln>i{display:block;font-style:inherit;transform:translateY(112%) rotate(4deg);transform-origin:0 100%;animation:rise 1s var(--e) forwards}
+h1 .ln:nth-child(1)>i{animation-delay:.1s}h1 .ln:nth-child(2)>i{animation-delay:.22s}
+.claim .ln:nth-child(1)>i{animation-delay:.42s}.claim .ln:nth-child(2)>i{animation-delay:.52s}
+@keyframes rise{to{transform:none}}
+.tag,.btn,.back,.foot{opacity:0;transform:translateY(34px) scale(.96);animation:pop .9s var(--e) forwards;animation-delay:calc(var(--d,0)*70ms + .6s)}
+.back{animation-delay:.2s}
+@keyframes pop{to{opacity:1;transform:none}}
+.btn{position:relative;overflow:hidden;transition:transform .25s var(--e),box-shadow .25s,border-color .25s}
+.btn svg{transition:transform .3s var(--e)}
+.btn:active svg{transform:scale(1.2) rotate(-6deg)}
+@media (hover:hover){.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(255,106,0,.25)}}
+.btn.primary{animation:pop .9s var(--e) forwards,glow 2.8s ease-in-out 1.8s infinite;animation-delay:.6s,1.8s}
+.btn.primary::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out 2.4s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,106,0,.55)}60%{box-shadow:0 0 0 14px rgba(255,106,0,0)}}
+@keyframes shine{0%{left:-40%}35%,100%{left:140%}}
+.btn svg{position:relative;z-index:1}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,106,0,.35);transform:scale(0);animation:rip .6s ease-out forwards}
+.btn.primary .rip{background:rgba(10,10,10,.25)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .bg::before,.orb,.btn.primary,.btn.primary::after{animation:none}
+  h1 .ln>i,.claim .ln>i{transform:none;animation:none}
+  .tag,.btn,.back,.foot{opacity:1;transform:none;animation:none}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs></svg>
-<div class="bg" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"></div><div class="orb" aria-hidden="true"></div>
 <a class="back" href="https://marcelwiechmann.com"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Zurück zur Webseite</a>
 <main>
-  <h1>Marcel<span>Wiechmann</span></h1>
-  <p class="claim">Finding Potential.<span>Creating Value.</span></p>
+  <h1><b class="ln"><i>Marcel</i></b><span class="ln"><i>Wiechmann</i></span></h1>
+  <p class="claim"><span class="ln" style="color:inherit"><i>Finding Potential.</i></span><span class="ln"><i>Creating Value.</i></span></p>
   <div class="tag">Marketing · Branding · KI</div>
 
   <a class="btn primary" href="/hi/marcel-wiechmann.vcf">
@@ -95,5 +129,20 @@ h1 span{display:block;color:var(--or)}
   </div>
   <p class="foot">© Marcel Wiechmann</p>
 </main>
+
+<script>
+(()=>{
+  document.querySelectorAll('.btn').forEach((b,i)=>b.style.setProperty('--d',i+1));
+  document.querySelector('.tag').style.setProperty('--d',0);
+  document.querySelector('.foot').style.setProperty('--d',9);
+  document.querySelectorAll('.btn').forEach(b=>b.addEventListener('pointerdown',e=>{
+    const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2;
+    const d=document.createElement('span');d.className='rip';
+    d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+    b.appendChild(d);setTimeout(()=>d.remove(),650);
+    try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+  }));
+})();
+</script>
 </body>
 </html>
