@@ -71,6 +71,36 @@
       "source": "/Webseitencheck",
       "destination": "/webseitencheck",
       "permanent": false
+    },
+    {
+      "source": "/inhouse-crew",
+      "destination": "/inhousecrew",
+      "permanent": false
+    },
+    {
+      "source": "/InhouseCrew",
+      "destination": "/inhousecrew",
+      "permanent": false
+    },
+    {
+      "source": "/Inhousecrew",
+      "destination": "/inhousecrew",
+      "permanent": false
+    },
+    {
+      "source": "/inhouse",
+      "destination": "/inhousecrew",
+      "permanent": false
+    },
+    {
+      "source": "/INHOUSECREW",
+      "destination": "/inhousecrew",
+      "permanent": false
+    },
+    {
+      "source": "/inhouse_crew",
+      "destination": "/inhousecrew",
+      "permanent": false
     }
   ],
   "functions": {
