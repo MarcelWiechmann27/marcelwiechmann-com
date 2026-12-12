@@ -73,33 +73,63 @@
       "permanent": false
     },
     {
+      "source": "/inhousecrew",
+      "destination": "/onlinepitcrew",
+      "permanent": false
+    },
+    {
       "source": "/inhouse-crew",
-      "destination": "/inhousecrew",
+      "destination": "/onlinepitcrew",
       "permanent": false
     },
     {
       "source": "/InhouseCrew",
-      "destination": "/inhousecrew",
+      "destination": "/onlinepitcrew",
       "permanent": false
     },
     {
       "source": "/Inhousecrew",
-      "destination": "/inhousecrew",
+      "destination": "/onlinepitcrew",
       "permanent": false
     },
     {
       "source": "/inhouse",
-      "destination": "/inhousecrew",
+      "destination": "/onlinepitcrew",
       "permanent": false
     },
     {
       "source": "/INHOUSECREW",
-      "destination": "/inhousecrew",
+      "destination": "/onlinepitcrew",
       "permanent": false
     },
     {
       "source": "/inhouse_crew",
-      "destination": "/inhousecrew",
+      "destination": "/onlinepitcrew",
+      "permanent": false
+    },
+    {
+      "source": "/pitcrew",
+      "destination": "/onlinepitcrew",
+      "permanent": false
+    },
+    {
+      "source": "/online-pit-crew",
+      "destination": "/onlinepitcrew",
+      "permanent": false
+    },
+    {
+      "source": "/OnlinePitCrew",
+      "destination": "/onlinepitcrew",
+      "permanent": false
+    },
+    {
+      "source": "/Onlinepitcrew",
+      "destination": "/onlinepitcrew",
+      "permanent": false
+    },
+    {
+      "source": "/pit-crew",
+      "destination": "/onlinepitcrew",
       "permanent": false
     }
   ],
