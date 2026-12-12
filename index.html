@@ -610,6 +610,73 @@ html[data-lang="en"] .lang-de{display:none}
 
 .of-more{display:inline-block;margin-top:14px;color:rgba(255,255,255,.75);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .of-more:hover{color:#fff}
+
+/* Kundenprojekte als Slider */
+#zuletzt-gebaut .pz-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding-bottom:10px;scrollbar-width:thin}
+#zuletzt-gebaut .pz-grid>*{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start}
+#zuletzt-gebaut .wrap{position:relative}
+.pz-nav{position:absolute;right:clamp(16px,4vw,64px);top:clamp(44px,6vw,90px);display:flex;gap:8px;z-index:3}
+.pz-arr{width:46px;height:46px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:28px;line-height:1;cursor:pointer;transform:skewX(-10deg)}
+.pz-arr:hover{background:var(--red);border-color:var(--red)}
+@media(max-width:900px){#zuletzt-gebaut .pz-grid>*{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:560px){#zuletzt-gebaut .pz-grid>*{flex-basis:84%}.pz-nav{position:static;margin:-12px 0 14px}}
+/* Über mich mobil: Bild sauber begrenzen */
+.about-photo{overflow:hidden}
+@media(max-width:700px){.about-copy .btn{margin-bottom:18px}.about-photo{margin-top:6px}.stats{padding-top:28px}}
+
+/* Abwechslung */
+.yc-red{position:relative;background:var(--red);color:#fff;overflow:hidden}
+.yc-red .kicker{color:var(--navy)}
+.yc-red h2 em{color:var(--navy)}
+.yc-red .yc-cost>div{border-top-color:#fff}
+.yc-red .yc-cost b{color:var(--navy)}
+.yc-red .yc-cost p{color:rgba(255,255,255,.92)}
+.yc-red .steps-note{color:#fff}.yc-red .steps-note em{color:var(--navy)}
+.yc-beach-bg img{opacity:.95}
+.yc-beach-bg:after{background:linear-gradient(180deg,rgba(11,23,48,.15) 0%,rgba(11,23,48,.35) 45%,rgba(11,23,48,.8) 100%)}
+.yc-beach .steps-head h2,.yc-beach .kicker{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.yc-slot{background:rgba(11,23,48,.62)}
+.yc-exp-light .exp{border-left-color:rgba(11,23,48,.15)}
+.yc-exp-light .exp p{color:var(--muted)}
+.yc-exp-light .exp-head .lead{color:var(--muted)}
+.yc-exp-light .stars{display:none}
+@media(max-width:900px){.yc-exp-light .exp{border-top-color:rgba(11,23,48,.15)}}
+/* Slider modern: keine Scrollbalken, nur seitlich */
+#zuletzt-gebaut .pz-grid{overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:4px;overscroll-behavior-x:contain}
+#zuletzt-gebaut .pz-grid::-webkit-scrollbar{display:none}
+.pz-dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.pz-dots button{width:26px;height:5px;border:0;padding:0;background:rgba(255,255,255,.28);cursor:pointer;transform:skewX(-20deg);transition:background .25s,width .25s}
+.pz-dots button.on{background:var(--red);width:44px}
+@media(max-width:560px){.pz-dots{gap:5px}.pz-dots button{width:14px}.pz-dots button.on{width:26px}}
+
+.of-was{display:block;font-size:14px;color:rgba(255,255,255,.55);margin-bottom:2px}
+.yc-white{background:#fff;color:var(--ink);border-top:1px solid rgba(11,23,48,.08)}
+.yc-white .yc-cost h3{color:var(--navy)}
+.yc-white .yc-cost p{color:var(--muted)}
+#was-es-kostet.yc-white .steps-note{color:var(--navy)}
+/* Montag: mehr Blau, weniger Bild */
+.yc-beach-bg img{opacity:.55}
+.yc-beach-bg:after{background:linear-gradient(180deg,rgba(11,23,48,.5) 0%,rgba(11,23,48,.68) 50%,rgba(11,23,48,.92) 100%)}
+.yc-slot{background:rgba(11,23,48,.55)}
+
+.of-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px}
+.of-list li strong{font-weight:600}
+.of-list .of-val{font-style:normal;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap}
+.of-list .of-sub{flex-basis:100%;font-style:normal;font-size:14px;color:var(--muted);line-height:1.45}
+.of-card:not(.hot) .of-list li strong{color:var(--navy)}
+
+#expertise .exp-grid{grid-template-columns:repeat(4,1fr)}
+#expertise .exp-head{grid-column:1/-1;max-width:720px;margin-bottom:10px}
+@media(max-width:1000px){#expertise .exp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){#expertise .exp-grid{grid-template-columns:1fr}}
+/* Pit-Crew-Liste wie rechts: fett + Zeile darunter */
+.of-list .of-val{flex-basis:100%;font-family:inherit;font-weight:400;font-size:14px;letter-spacing:0;text-transform:none;white-space:normal;color:rgba(255,255,255,.62);line-height:1.45}
+
+#expertise .exp-head h2 em{white-space:nowrap}
+.of-check{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 24px}
+.of-check-s{flex:none}
+.of-check-a{margin-top:6px}
+@media(min-width:901px){.of-check{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 24px}.of-check-a{margin-top:0}}
 </style>
 <style id="mv-css">
 /* ================= MOTION LAYER (Variante "in Bewegung") ================= */
@@ -766,8 +833,7 @@ html.mv .reveal .pz-img{overflow:hidden}
 </section>
 
 <!-- WAS ES KOSTET -->
-<section class="band navy pad" id="was-es-kostet">
-  <i class="stars tl"></i>
+<section class="band pad yc-white" id="was-es-kostet">
   <div class="wrap">
     <div class="steps-head reveal">
       <div class="kicker lang-de">Was es dich kostet</div><div class="kicker lang-en">What it costs you</div>
@@ -778,7 +844,7 @@ html.mv .reveal .pz-img{overflow:hidden}
       <div class="reveal d1"><b>02</b><h3><span class="lang-de">Der Mitbewerber wird gefunden</span><span class="lang-en">Your competitor gets found</span></h3><p><span class="lang-de">Oft nicht mit dem besseren Produkt, sondern mit dem besseren Auftritt. Er ist einfach sichtbar, du nicht.</span><span class="lang-en">Often not with the better product, but with the better presence. He&#39;s simply visible, you aren&#39;t.</span></p></div>
       <div class="reveal d2"><b>03</b><h3><span class="lang-de">Die nächste Rechnung kommt</span><span class="lang-en">The next invoice arrives</span></h3><p><span class="lang-de">Du zahlst wieder für Ergebnisse, aber das Wissen bleibt beim Dienstleister. Endet die Zusammenarbeit, fängst du von vorn an.</span><span class="lang-en">You pay for results again, but the know-how stays with the provider. When it ends, you start over.</span></p></div>
     </div>
-    <p class="steps-note reveal"><span class="lang-de">Gutes Produkt, kein Problem. <em>Es fehlt nur die Crew.</em></span><span class="lang-en">Good product, no problem. <em>All that&#39;s missing is the crew.</em></span></p>
+    <p class="steps-note reveal"><span class="lang-de">Gutes Produkt, kein Problem.<br><em>Es fehlt dir nur deine ONLINE PIT CREW.</em></span><span class="lang-en">Good product, no problem.<br><em>All you&#39;re missing is your ONLINE PIT CREW.</em></span></p>
   </div>
 </section>
 
@@ -788,7 +854,7 @@ html.mv .reveal .pz-img{overflow:hidden}
   <div class="wrap pad">
     <div class="steps-head reveal">
       <div class="kicker lang-de">Stell dir vor</div><div class="kicker lang-en">Imagine this</div>
-      <h2 class="lang-de">So sieht dein <em>Montag</em> aus.</h2><h2 class="lang-en">This is what your <em>Monday</em> looks like.</h2>
+      <h2 class="lang-de">So sieht dein <em>Montag</em> mit der ONLINE PIT CREW aus.</h2><h2 class="lang-en">Your <em>Monday</em> with the ONLINE PIT CREW.</h2>
     </div>
     <div class="yc-slots">
       <div class="yc-slot reveal d0"><time>07:00</time><h3><span class="lang-de">Das Briefing steht</span><span class="lang-en">The briefing is ready</span></h3><p><span class="lang-de">Neue Anfragen, Termine, To-dos, Bewertungen und Reichweite. Alles auf einen Blick, bevor der erste Kunde kommt.</span><span class="lang-en">New inquiries, appointments, to-dos, reviews and reach. All at a glance before the first customer arrives.</span></p></div>
@@ -827,12 +893,12 @@ html.mv .reveal .pz-img{overflow:hidden}
 </section>
 
 <!-- EXPERTISE -->
-<section class="band navy pad" id="expertise">
+<section class="band paper pad yc-exp-light" id="expertise">
   <i class="stars tr"></i>
   <div class="wrap">
     <div class="exp-grid">
-      <div class="exp-head reveal lang-de"><div class="kicker">Das bekommst du</div><h2>Marke. Webseite. <em>Videos.</em></h2><p class="lead" style="font-size:14.5px">Drei Bausteine, die zusammenspielen. Ob du sie mit deiner Crew selbst aufbaust oder ich sie mit dir umsetze, entscheidest du.</p></div>
-      <div class="exp-head reveal lang-en"><div class="kicker">What you get</div><h2>Brand. Website. <em>Videos.</em></h2><p class="lead" style="font-size:14.5px">Three building blocks that work together. Whether you build them yourself with your crew or I build them with you is up to you.</p></div>
+      <div class="exp-head reveal lang-de"><div class="kicker">Das bekommst du</div><h2>Marke. Webseite. Videos.<br><em>Social Media.</em></h2><p class="lead" style="font-size:14.5px">Vier Bausteine, die zusammenspielen. Ob du sie mit deiner ONLINE PIT CREW selbst aufbaust oder ich sie mit dir umsetze, entscheidest du.</p></div>
+      <div class="exp-head reveal lang-en"><div class="kicker">What you get</div><h2>Brand. Website. Videos.<br><em>Social media.</em></h2><p class="lead" style="font-size:14.5px">Four building blocks that work together. Whether you build them yourself with your ONLINE PIT CREW or I build them with you is up to you.</p></div>
       <div class="exp reveal d1">
         <svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="12"/><circle cx="32" cy="32" r="3" fill="#f5411f"/><path d="M32 4v14M32 46v14M4 32h14M46 32h14"/></svg>
         <h3 class="lang-de">Marke &amp; Botschaft</h3><h3 class="lang-en">Brand &amp; Message</h3><p class="lang-de">Marke, Positionierung, Botschaft. Was dich wirklich unterscheidet, warum das für deinen Kunden zählt und wie alles zusammenspielt.</p><p class="lang-en">Brand, positioning, message. What genuinely sets you apart, why that matters to your customer, and how it all works together.</p>
@@ -843,7 +909,11 @@ html.mv .reveal .pz-img{overflow:hidden}
       </div>
       <div class="exp reveal d3">
         <svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><rect x="4" y="16" width="40" height="32" rx="3"/><path d="M44 27l16-9v28l-16-9z"/><path d="M19 25v14l11-7z" fill="#f5411f"/></svg>
-        <h3 class="lang-de">Videos &amp; Social Media</h3><h3 class="lang-en">Videos &amp; Social Media</h3><p class="lang-de">Kamera-Setup, Skripte, Schnitt mit KI und ein Ablauf, den dein Team im Alltag schafft. Klare Linie statt wahllosem Posten.</p><p class="lang-en">Camera setup, scripts, AI-assisted editing and a routine your team can handle day to day. A clear line instead of random posting.</p>
+        <h3 class="lang-de">Videos</h3><h3 class="lang-en">Videos</h3><p class="lang-de">Kamera-Setup, Skripte und Schnitt mit KI. Zwei Minuten filmen, der Rest läuft über deine Crew.</p><p class="lang-en">Camera setup, scripts and AI-assisted editing. Film for two minutes, your crew handles the rest.</p>
+      </div>
+      <div class="exp reveal d3">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><rect x="16" y="4" width="32" height="56" rx="5"/><path d="M28 52h8"/><path d="M32 33s-8-5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 40 23c0 5-8 10-8 10z" fill="#f5411f" stroke="none"/></svg>
+        <h3 class="lang-de">Social Media</h3><h3 class="lang-en">Social Media</h3><p class="lang-de">Ideen, Posts und ein Wochenplan, den dein Team im Alltag schafft. Klare Linie statt wahllosem Posten.</p><p class="lang-en">Ideas, posts and a weekly plan your team can manage day to day. A clear line instead of random posting.</p>
       </div>
     </div>
   </div>
@@ -915,6 +985,57 @@ html.mv .reveal .pz-img{overflow:hidden}
   </div>
 </section>
 
+<!-- ANGEBOT -->
+<section class="band paper pad" id="angebot">
+  <div class="wrap">
+    <div class="steps-head reveal">
+      <div class="kicker lang-de">Lass mich dir helfen</div><div class="kicker lang-en">Let me help you</div>
+      <h2 class="lang-de">Zwei Wege. <em>Ein Ziel.</em></h2><h2 class="lang-en">Two ways. <em>One goal.</em></h2>
+      <p class="of-lead"><span class="lang-de">Du entscheidest, wie viel du selbst machen willst. Am Ende stehen eine Webseite, die verkauft, Videos, die laufen, und ein Ablauf, der im Alltag funktioniert.</span><span class="lang-en">You decide how much you want to do yourself. Either way you end up with a website that sells, videos that run, and a routine that works day to day.</span></p>
+    </div>
+    <div class="of-grid">
+      <div class="of-card hot reveal">
+        <i class="of-flag"></i>
+        <div class="of-tag"><span class="lang-de">Selbst machen · mit deiner Crew</span><span class="lang-en">Do it yourself · with your crew</span></div>
+        <h3>ONLINE PIT CREW</h3>
+        <p><span class="lang-de">Deine eigene KI-Marketing-Zentrale für Webseite, Videos und Social Media. In 30 Tagen selbst eingerichtet, danach gehört alles dir.</span><span class="lang-en">Your own AI marketing hub for website, videos and social media. Set up yourself in 30 days, then it all belongs to you.</span></p>
+        <ul class="of-list"><li><strong><span class="lang-de">Eigene Webseite</span><span class="lang-en">Your own website</span></strong><em class="of-val"><span class="lang-de">In der Regel ab 2.500 €</span><span class="lang-en">Usually from €2,500</span></em></li><li><strong><span class="lang-de">Kamera-Setup &amp; Skripte</span><span class="lang-en">Camera setup &amp; scripts</span></strong><em class="of-val"><span class="lang-de">In der Regel ab 1.500 €</span><span class="lang-en">Usually from €1,500</span></em></li><li><strong><span class="lang-de">Videoschnitt durch den Cutter</span><span class="lang-en">Video editing by the editor</span></strong><em class="of-val"><span class="lang-de">In der Regel ab 30.000 € im Jahr</span><span class="lang-en">Usually from €30,000 a year</span></em></li><li><strong><span class="lang-de">KI-Cockpit mit sechs Crew-Mitgliedern</span><span class="lang-en">AI cockpit with six crew members</span></strong><em class="of-val"><span class="lang-de">In der Regel ab 2.500 €</span><span class="lang-en">Usually from €2,500</span></em></li><li><strong><span class="lang-de">Crew-Call jeden Monat, Zugang ohne Zeitlimit</span><span class="lang-en">Monthly crew call, access with no time limit</span></strong><em class="of-val"><span class="lang-de">Inklusive</span><span class="lang-en">Included</span></em></li></ul>
+        <div class="of-price"><s class="of-was"><span class="lang-de">einzeln vergeben ab 36.500 €</span><span class="lang-en">outsourced from €36,500</span></s><b>2.990 €</b><span><span class="lang-de">einmalig inkl. MwSt. · kein Abo · kleine Gründungsgruppe</span><span class="lang-en">one-time incl. VAT · no subscription · small founding group</span></span></div>
+        <a href="#kontakt" class="btn" data-pick="ONLINE PIT CREW"><span class="lang-de">Platz anfragen</span><span class="lang-en">Request a spot</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
+        <a href="/onlinepitcrew" class="of-more"><span class="lang-de">Alle Details: Fahrplan, Crew, Fragen →</span><span class="lang-en">All details: roadmap, crew, FAQ →</span></a>
+      </div>
+      <div class="of-card reveal d1">
+        <div class="of-tag"><span class="lang-de">Keine Zeit? · Ich mach&#39;s mit dir</span><span class="lang-en">No time? · I&#39;ll do it with you</span></div>
+        <h3><span class="lang-de">1:1 Begleitung</span><span class="lang-en">1:1 Partnership</span></h3>
+        <p><span class="lang-de">Dir fehlt die Zeit, es selbst aufzusetzen? Dann baue ich es mit dir und deinem Team: Marke, Webseite, Content-Ablauf und KI-Cockpit.</span><span class="lang-en">No time to set it up yourself? Then I&#39;ll build it with you and your team: brand, website, content routine and AI cockpit.</span></p>
+        <ul class="of-list"><li><strong><span class="lang-de">Klarheit &amp; Plan</span><span class="lang-en">Clarity &amp; plan</span></strong><em class="of-sub"><span class="lang-de">Botschaft, Zielgruppe und ein Fahrplan, mit dem dein Team ab Tag eins arbeitet.</span><span class="lang-en">Message, audience and a roadmap your team works with from day one.</span></em></li><li><strong><span class="lang-de">Webseite</span><span class="lang-en">Website</span></strong><em class="of-sub"><span class="lang-de">Gemeinsam gebaut, danach pflegst du sie selbst.</span><span class="lang-en">Built together, then you maintain it yourself.</span></em></li><li><strong><span class="lang-de">Videos &amp; Content-Ablauf</span><span class="lang-en">Videos &amp; content routine</span></strong><em class="of-sub"><span class="lang-de">Setup, Skripte und Feedback auf eure Videos.</span><span class="lang-en">Setup, scripts and feedback on your videos.</span></em></li><li><strong><span class="lang-de">KI-Cockpit für dein Team</span><span class="lang-en">AI cockpit for your team</span></strong><em class="of-sub"><span class="lang-de">Eingerichtet und dein Team eingearbeitet.</span><span class="lang-en">Set up, and your team trained.</span></em></li><li><strong><span class="lang-de">Feste Termine</span><span class="lang-en">Fixed meetings</span></strong><em class="of-sub"><span class="lang-de">Wir planen, prüfen die Zahlen und entscheiden den nächsten Schritt.</span><span class="lang-en">We plan, check the numbers and decide the next step.</span></em></li></ul>
+        <div class="of-price"><b><span class="lang-de">Nach Gespräch</span><span class="lang-en">After a call</span></b><span><span class="lang-de">Start mit dem kostenlosen Sichtbarkeits-Check (15 Min., online)</span><span class="lang-en">Starts with the free Visibility Check (15 min, online)</span></span></div>
+        <a href="#kontakt" class="btn line" data-pick="1:1 Begleitung"><span class="lang-de">Sichtbarkeits-Check anfragen</span><span class="lang-en">Request a Visibility Check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <a href="/webseitencheck" class="of-check reveal"><span class="of-check-t"><span class="lang-de">Erst mal sehen, wo du stehst?</span><span class="lang-en">Want to see where you stand first?</span></span><span class="of-check-s"><span class="lang-de">Webseiten-Check · kostenlos · 2 Minuten · Ergebnis per E-Mail</span><span class="lang-en">Website Check · free · 2 minutes · results by email</span></span><span class="of-check-a"><span class="lang-de">Webseite checken</span><span class="lang-en">Check my website</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12h17M14 5l7 7-7 7"/></svg></span></a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band paper pad" id="faq">
+  <div class="wrap">
+    <div class="steps-head reveal">
+      <div class="kicker lang-de">Gut zu wissen</div><div class="kicker lang-en">Good to know</div>
+      <h2 class="lang-de">Häufige <em>Fragen.</em></h2><h2 class="lang-en">Frequently asked <em>questions.</em></h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary><span class="lang-de">Pit Crew oder 1:1, was passt zu mir?</span><span class="lang-en">Pit Crew or 1:1, which fits me?</span></summary><p class="lang-de">Wenn du oder jemand aus deinem Team ein paar Stunden pro Woche investieren kann, ist die ONLINE PIT CREW der günstigere Weg, und das Wissen bleibt bei dir. Wenn dir die Zeit fehlt, setze ich es in der 1:1 Begleitung mit dir um. Im kostenlosen Gespräch klären wir das in 15 Minuten.</p><p class="lang-en">If you or someone on your team can invest a few hours a week, the ONLINE PIT CREW is the more affordable way, and the know-how stays with you. If you lack the time, I&#39;ll build it with you in the 1:1 partnership. We sort that out in a free 15-minute call.</p></details>
+      <details class="reveal"><summary><span class="lang-de">Muss ich mich mit Technik auskennen?</span><span class="lang-en">Do I need to be good with tech?</span></summary><p class="lang-de">Nein. Ich richte alles gemeinsam mit dir ein und verbinde es mit deinen Konten. Danach bedienst du es mit ganz normalen Sätzen, so wie du einem Mitarbeiter sagst, was er tun soll.</p><p class="lang-en">No. I set everything up with you and connect it to your accounts. After that you run it with plain sentences, just like telling an employee what to do.</p></details>
+      <details class="reveal"><summary><span class="lang-de">Wie viel Zeit brauche ich?</span><span class="lang-en">How much time do I need?</span></summary><p class="lang-de">Rechne in den ersten 30 Tagen mit ein paar Stunden pro Woche. Danach läuft die Crew im Alltag mit, und du brauchst deutlich weniger Zeit als heute für Webseite, Videos und Anfragen.</p><p class="lang-en">Plan for a few hours a week in the first 30 days. After that the crew runs alongside your daily work, and you need far less time than today for website, videos and inquiries.</p></details>
+      <details class="reveal"><summary><span class="lang-de">Gibt es laufende Kosten?</span><span class="lang-en">Are there ongoing costs?</span></summary><p class="lang-de">Die ONLINE PIT CREW zahlst du einmal. Laufend fällt nur dein Claude-Abo an, das du direkt beim Anbieter abschließt. Bei der 1:1 Begleitung hängt der Preis vom Umfang ab, das klären wir im Gespräch.</p><p class="lang-en">You pay for the ONLINE PIT CREW once. The only ongoing cost is your Claude subscription, which you take out directly with the provider. For the 1:1 partnership, the price depends on the scope; we clarify that in a call.</p></details>
+      <details class="reveal"><summary><span class="lang-de">Gehört mir am Ende wirklich alles?</span><span class="lang-en">Do I really own everything in the end?</span></summary><p class="lang-de">Ja. Deine Webseite, deine Inhalte und dein Wissen bleiben bei dir. Keine Abhängigkeit, kein Vertrag, der dich bindet.</p><p class="lang-en">Yes. Your website, your content and your know-how stay with you. No dependency, no contract that ties you down.</p></details>
+      <details class="reveal"><summary><span class="lang-de">Was passiert im Sichtbarkeits-Check?</span><span class="lang-en">What happens in the Visibility Check?</span></summary><p class="lang-de">Wir sprechen 15 Minuten online. Du erzählst kurz, wo du stehst, und ich schaue mit dem Blick von außen auf Marke, Auftritt und Sichtbarkeit. Am Ende weißt du, welche drei Dinge dich am meisten Kunden kosten und was als Nächstes sinnvoll ist. Kostenlos und ohne Verpflichtung.</p><p class="lang-en">We talk for 15 minutes online. You briefly tell me where you stand, and I look at brand, appearance, and visibility with an outside view. By the end you know which three things cost you the most customers and what makes sense next. Free and with no obligation.</p></details>
+      <details class="reveal"><summary><span class="lang-de">Arbeitest du auch vor Ort?</span><span class="lang-en">Do you also work on site?</span></summary><p class="lang-de">Meistens arbeite ich remote, für Kunden in Deutschland und den USA, per Videocall und Videofeedback. Vor Ort geht nach Absprache.</p><p class="lang-en">Mostly I work remotely, for clients in Germany and the USA, via video calls and video feedback. On-site work is possible by arrangement.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- BEWEIS: Was ich gebaut habe -->
 <div id="beweis" class="yc-proof">
 <section class="band paper yc-tabs-band">
@@ -936,6 +1057,7 @@ html.mv .reveal .pz-img{overflow:hidden}
     <div class="kicker lang-en">Real sites, actually built</div>
     <h2 style="margin-bottom:28px" class="lang-de">Zuletzt für Kunden <em>gebaut.</em></h2>
     <h2 style="margin-bottom:28px" class="lang-en">Recently Built <em>for Clients.</em></h2>
+    <div class="pz-nav"><button type="button" class="pz-arr" id="pzPrev" aria-label="Zurück">‹</button><button type="button" class="pz-arr" id="pzNext" aria-label="Weiter">›</button></div>
     <div class="pz-grid">
       <a href="https://www.vest-automotive.de" target="_blank" rel="noopener" class="pz-card reveal">
           <div class="pz-img"><img src="img/screenshot-vest-automotive.jpg" alt="Screenshot VEST Automotive" loading="lazy" width="1280" height="800" decoding="async"><span class="pz-badge lang-de">Live</span><span class="pz-badge lang-en">Live</span></div>
@@ -1004,6 +1126,7 @@ html.mv .reveal .pz-img{overflow:hidden}
           </div></div>
       </a>
     </div>
+    <div class="pz-dots" id="pzDots" aria-hidden="true"></div>
 </div>
 </section>
 
@@ -1084,68 +1207,13 @@ html.mv .reveal .pz-img{overflow:hidden}
 
 </div>
 
-<!-- ANGEBOT -->
-<section class="band paper pad" id="angebot">
-  <div class="wrap">
-    <div class="steps-head reveal">
-      <div class="kicker lang-de">Lass mich dir helfen</div><div class="kicker lang-en">Let me help you</div>
-      <h2 class="lang-de">Zwei Wege. <em>Ein Ziel.</em></h2><h2 class="lang-en">Two ways. <em>One goal.</em></h2>
-      <p class="of-lead"><span class="lang-de">Du entscheidest, wie viel du selbst machen willst. Am Ende stehen eine Webseite, die verkauft, Videos, die laufen, und ein Ablauf, der im Alltag funktioniert.</span><span class="lang-en">You decide how much you want to do yourself. Either way you end up with a website that sells, videos that run, and a routine that works day to day.</span></p>
-    </div>
-    <div class="of-grid">
-      <div class="of-card hot reveal">
-        <i class="of-flag"></i>
-        <div class="of-tag"><span class="lang-de">Selbst machen · mit deiner Crew</span><span class="lang-en">Do it yourself · with your crew</span></div>
-        <h3>ONLINE PIT CREW</h3>
-        <p><span class="lang-de">Deine eigene KI-Marketing-Zentrale für Webseite, Videos und Social Media. In 30 Tagen selbst eingerichtet, danach gehört alles dir.</span><span class="lang-en">Your own AI marketing hub for website, videos and social media. Set up yourself in 30 days, then it all belongs to you.</span></p>
-        <ul><li><span class="lang-de">Eigene Webseite und KI-Cockpit</span><span class="lang-en">Your own website and AI cockpit</span></li><li><span class="lang-de">Sechs Crew-Mitglieder: Cutter, Texter, Webmaster, Empfang, Co-Pilot und ich</span><span class="lang-en">Six crew members: editor, copywriter, webmaster, front desk, co-pilot and me</span></li><li><span class="lang-de">Kamera-Setup mit fertigen Skripten</span><span class="lang-en">Camera setup with ready-made scripts</span></li><li><span class="lang-de">Monatlicher Crew-Call, Zugang ohne Zeitlimit</span><span class="lang-en">Monthly crew call, access with no time limit</span></li></ul>
-        <div class="of-price"><b>2.990 €</b><span><span class="lang-de">einmalig inkl. MwSt. · kein Abo · kleine Gründungsgruppe</span><span class="lang-en">one-time incl. VAT · no subscription · small founding group</span></span></div>
-        <a href="#kontakt" class="btn" data-pick="ONLINE PIT CREW"><span class="lang-de">Platz anfragen</span><span class="lang-en">Request a spot</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
-        <a href="/onlinepitcrew" class="of-more"><span class="lang-de">Alle Details: Fahrplan, Crew, Fragen →</span><span class="lang-en">All details: roadmap, crew, FAQ →</span></a>
-      </div>
-      <div class="of-card reveal d1">
-        <div class="of-tag"><span class="lang-de">Keine Zeit? · Ich mach&#39;s mit dir</span><span class="lang-en">No time? · I&#39;ll do it with you</span></div>
-        <h3><span class="lang-de">1:1 Begleitung</span><span class="lang-en">1:1 Partnership</span></h3>
-        <p><span class="lang-de">Dir fehlt die Zeit, es selbst aufzusetzen? Dann baue ich es mit dir und deinem Team: Marke, Webseite, Content-Ablauf und KI-Cockpit.</span><span class="lang-en">No time to set it up yourself? Then I&#39;ll build it with you and your team: brand, website, content routine and AI cockpit.</span></p>
-        <ul><li><span class="lang-de">Klarheit &amp; Plan für Marke und Botschaft</span><span class="lang-en">Clarity &amp; plan for brand and message</span></li><li><span class="lang-de">Webseite und Content-Ablauf, gemeinsam umgesetzt</span><span class="lang-en">Website and content routine, built together</span></li><li><span class="lang-de">Dein Team wird eingearbeitet</span><span class="lang-en">Your team gets trained</span></li><li><span class="lang-de">Feste Termine und Feedback auf eure Videos</span><span class="lang-en">Fixed meetings and feedback on your videos</span></li></ul>
-        <div class="of-price"><b><span class="lang-de">Nach Gespräch</span><span class="lang-en">After a call</span></b><span><span class="lang-de">Start mit dem kostenlosen Sichtbarkeits-Check (15 Min., online)</span><span class="lang-en">Starts with the free Visibility Check (15 min, online)</span></span></div>
-        <a href="#kontakt" class="btn line" data-pick="1:1 Begleitung"><span class="lang-de">Sichtbarkeits-Check anfragen</span><span class="lang-en">Request a Visibility Check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
-      </div>
-    </div>
-    <div class="yc-calc reveal">
-      <div><span><span class="lang-de">Alles einzeln vergeben</span><span class="lang-en">Everything outsourced</span></span><s><span class="lang-de">ab 36.500 €</span><span class="lang-en">from €36,500</span></s><small><span class="lang-de">Webseite, Kamera-Setup, ein Jahr Videoschnitt, KI-System</span><span class="lang-en">Website, camera setup, a year of video editing, AI system</span></small></div>
-      <div class="hot"><span><span class="lang-de">Mit der ONLINE PIT CREW</span><span class="lang-en">With the ONLINE PIT CREW</span></span><b>2.990 €</b><small><span class="lang-de">einmalig inkl. MwSt., das Wissen bleibt bei dir</span><span class="lang-en">one-time incl. VAT, the know-how stays with you</span></small></div>
-    </div>
-    <a href="/webseitencheck" class="of-check reveal"><span class="of-check-t"><span class="lang-de">Erst mal sehen, wo du stehst?</span><span class="lang-en">Want to see where you stand first?</span></span><span class="of-check-s"><span class="lang-de">Webseiten-Check · kostenlos · 2 Minuten · Ergebnis per E-Mail</span><span class="lang-en">Website Check · free · 2 minutes · results by email</span></span><span class="of-check-a"><span class="lang-de">Webseite checken</span><span class="lang-en">Check my website</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12h17M14 5l7 7-7 7"/></svg></span></a>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="band paper pad" id="faq">
-  <div class="wrap">
-    <div class="steps-head reveal">
-      <div class="kicker lang-de">Gut zu wissen</div><div class="kicker lang-en">Good to know</div>
-      <h2 class="lang-de">Häufige <em>Fragen.</em></h2><h2 class="lang-en">Frequently asked <em>questions.</em></h2>
-    </div>
-    <div class="faq">
-      <details class="reveal"><summary><span class="lang-de">Pit Crew oder 1:1, was passt zu mir?</span><span class="lang-en">Pit Crew or 1:1, which fits me?</span></summary><p class="lang-de">Wenn du oder jemand aus deinem Team ein paar Stunden pro Woche investieren kann, ist die ONLINE PIT CREW der günstigere Weg, und das Wissen bleibt bei dir. Wenn dir die Zeit fehlt, setze ich es in der 1:1 Begleitung mit dir um. Im kostenlosen Gespräch klären wir das in 15 Minuten.</p><p class="lang-en">If you or someone on your team can invest a few hours a week, the ONLINE PIT CREW is the more affordable way, and the know-how stays with you. If you lack the time, I&#39;ll build it with you in the 1:1 partnership. We sort that out in a free 15-minute call.</p></details>
-      <details class="reveal"><summary><span class="lang-de">Muss ich mich mit Technik auskennen?</span><span class="lang-en">Do I need to be good with tech?</span></summary><p class="lang-de">Nein. Ich richte alles gemeinsam mit dir ein und verbinde es mit deinen Konten. Danach bedienst du es mit ganz normalen Sätzen, so wie du einem Mitarbeiter sagst, was er tun soll.</p><p class="lang-en">No. I set everything up with you and connect it to your accounts. After that you run it with plain sentences, just like telling an employee what to do.</p></details>
-      <details class="reveal"><summary><span class="lang-de">Wie viel Zeit brauche ich?</span><span class="lang-en">How much time do I need?</span></summary><p class="lang-de">Rechne in den ersten 30 Tagen mit ein paar Stunden pro Woche. Danach läuft die Crew im Alltag mit, und du brauchst deutlich weniger Zeit als heute für Webseite, Videos und Anfragen.</p><p class="lang-en">Plan for a few hours a week in the first 30 days. After that the crew runs alongside your daily work, and you need far less time than today for website, videos and inquiries.</p></details>
-      <details class="reveal"><summary><span class="lang-de">Gibt es laufende Kosten?</span><span class="lang-en">Are there ongoing costs?</span></summary><p class="lang-de">Die ONLINE PIT CREW zahlst du einmal. Laufend fällt nur dein Claude-Abo an, das du direkt beim Anbieter abschließt. Bei der 1:1 Begleitung hängt der Preis vom Umfang ab, das klären wir im Gespräch.</p><p class="lang-en">You pay for the ONLINE PIT CREW once. The only ongoing cost is your Claude subscription, which you take out directly with the provider. For the 1:1 partnership, the price depends on the scope; we clarify that in a call.</p></details>
-      <details class="reveal"><summary><span class="lang-de">Gehört mir am Ende wirklich alles?</span><span class="lang-en">Do I really own everything in the end?</span></summary><p class="lang-de">Ja. Deine Webseite, deine Inhalte und dein Wissen bleiben bei dir. Keine Abhängigkeit, kein Vertrag, der dich bindet.</p><p class="lang-en">Yes. Your website, your content and your know-how stay with you. No dependency, no contract that ties you down.</p></details>
-      <details class="reveal"><summary><span class="lang-de">Was passiert im Sichtbarkeits-Check?</span><span class="lang-en">What happens in the Visibility Check?</span></summary><p class="lang-de">Wir sprechen 15 Minuten online. Du erzählst kurz, wo du stehst, und ich schaue mit dem Blick von außen auf Marke, Auftritt und Sichtbarkeit. Am Ende weißt du, welche drei Dinge dich am meisten Kunden kosten und was als Nächstes sinnvoll ist. Kostenlos und ohne Verpflichtung.</p><p class="lang-en">We talk for 15 minutes online. You briefly tell me where you stand, and I look at brand, appearance, and visibility with an outside view. By the end you know which three things cost you the most customers and what makes sense next. Free and with no obligation.</p></details>
-      <details class="reveal"><summary><span class="lang-de">Arbeitest du auch vor Ort?</span><span class="lang-en">Do you also work on site?</span></summary><p class="lang-de">Meistens arbeite ich remote, für Kunden in Deutschland und den USA, per Videocall und Videofeedback. Vor Ort geht nach Absprache.</p><p class="lang-en">Mostly I work remotely, for clients in Germany and the USA, via video calls and video feedback. On-site work is possible by arrangement.</p></details>
-    </div>
-  </div>
-</section>
-
 <!-- KONTAKT -->
 <section class="band navy pad" id="kontakt">
   <i class="stars tr"></i>
   <div class="wrap">
     <div class="contact-grid">
-      <div class="reveal lang-de"><div class="kicker">Dein nächster Schritt</div><h2>Erst ein Gespräch. <em>Dann entscheiden wir beide.</em></h2><p class="sm">Für die ONLINE PIT CREW starten wir mit einer kleinen Gründungsgruppe, die Teilnehmer wähle ich persönlich aus. Für die 1:1 Begleitung beginnen wir mit dem kostenlosen Sichtbarkeits-Check. Wähle unten aus, worum es geht, und hinterlass deine Kontaktdaten. Ich melde mich bei dir.</p><p class="sm" style="margin-top:10px">Lieber erst selbst schauen? <a href="/webseitencheck" style="color:#fff;text-decoration:underline">Webseite kostenlos checken</a></p></div>
-      <div class="reveal lang-en"><div class="kicker">Your next step</div><h2>A call first. <em>Then we both decide.</em></h2><p class="sm">For the ONLINE PIT CREW we start with a small founding group, and I pick the participants personally. The 1:1 partnership starts with the free Visibility Check. Pick what it&#39;s about below and leave your contact details. I&#39;ll get back to you.</p><p class="sm" style="margin-top:10px">Prefer to look yourself first? <a href="/webseitencheck" style="color:#fff;text-decoration:underline">Check your website for free</a></p></div>
+      <div class="reveal lang-de"><div class="kicker">Dein nächster Schritt</div><h2>Erst ein kurzes Gespräch. <em>Dann entscheiden wir gemeinsam.</em></h2><p class="sm">Für die ONLINE PIT CREW starten wir mit einer kleinen Gründungsgruppe, die Teilnehmer wähle ich persönlich aus. Für die 1:1 Begleitung beginnen wir mit dem kostenlosen Sichtbarkeits-Check. Wähle unten aus, worum es geht, und hinterlass deine Kontaktdaten. Ich melde mich bei dir.</p><p class="sm" style="margin-top:10px">Lieber erst selbst schauen? <a href="/webseitencheck" style="color:#fff;text-decoration:underline">Webseite kostenlos checken</a></p></div>
+      <div class="reveal lang-en"><div class="kicker">Your next step</div><h2>A short call first. <em>Then we decide together.</em></h2><p class="sm">For the ONLINE PIT CREW we start with a small founding group, and I pick the participants personally. The 1:1 partnership starts with the free Visibility Check. Pick what it&#39;s about below and leave your contact details. I&#39;ll get back to you.</p><p class="sm" style="margin-top:10px">Prefer to look yourself first? <a href="/webseitencheck" style="color:#fff;text-decoration:underline">Check your website for free</a></p></div>
       <form id="anfrage" class="reveal d1">
         <div style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden" aria-hidden="true">
           <label>Firma<input type="text" name="firma" tabindex="-1" autocomplete="off"></label>
@@ -1625,6 +1693,18 @@ if(fine){
 </script>
 <script>
 document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){var v=a.dataset.pick;document.querySelectorAll('#anfrage input[name="thema"]').forEach(function(c){if(c.value===v)c.checked=true})})});
+</script>
+<script>
+(function(){var g=document.querySelector('#zuletzt-gebaut .pz-grid');if(!g)return;function step(d){var c=g.firstElementChild;var w=c?c.getBoundingClientRect().width+18:300;g.scrollBy({left:d*w,behavior:'smooth'})}var p=document.getElementById('pzPrev'),n=document.getElementById('pzNext');p&&p.addEventListener('click',function(){step(-1)});n&&n.addEventListener('click',function(){step(1)})})();
+</script>
+<script>
+(function(){var g=document.querySelector('#zuletzt-gebaut .pz-grid'),d=document.getElementById('pzDots');if(!g||!d)return;
+function per(){var c=g.firstElementChild;return c?Math.max(1,Math.round(g.clientWidth/(c.getBoundingClientRect().width+18))):1}
+function build(){var n=Math.max(1,Math.ceil(g.children.length/per()));d.innerHTML='';for(var k=0;k<n;k++){var b=document.createElement('button');b.type='button';(function(k){b.onclick=function(){var c=g.firstElementChild;g.scrollTo({left:k*per()*(c.getBoundingClientRect().width+18),behavior:'smooth'})}})(k);d.appendChild(b)}sync()}
+function sync(){var bs=d.children;if(!bs.length)return;var max=g.scrollWidth-g.clientWidth;var k=max>0?Math.round(g.scrollLeft/max*(bs.length-1)):0;for(var x=0;x<bs.length;x++)bs[x].classList.toggle('on',x===k)}
+g.addEventListener('scroll',function(){requestAnimationFrame(sync)},{passive:true});window.addEventListener('resize',build);build();
+document.querySelectorAll('.yc-tabs button').forEach(function(b){b.addEventListener('click',function(){setTimeout(build,50)})});
+})();
 </script>
 </body>
 </html>
