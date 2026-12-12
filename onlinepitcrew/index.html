@@ -765,6 +765,18 @@ html.mv .reveal .pz-img{overflow:hidden}
 .ic-why-head h2 em{display:block}
 @media(max-width:700px){.ic-why-hero{height:420px}.ic-why-hero img{object-position:30% 40%}.ic-why-hero::after{background:linear-gradient(180deg,rgba(11,23,48,.1) 0%,rgba(11,23,48,.35) 45%,#0b1730 100%)}}
 /* NASCAR-Flair */
+.ic-car-wrap{position:relative;justify-self:center;width:100%;max-width:340px}
+.ic-car-wrap .ic-car{max-width:none}
+.ic-pins .pin{cursor:pointer;outline:none}
+.ic-pins .pin circle{transition:r .2s,fill .2s}
+.ic-pins .pin.act circle,.ic-pins .pin:focus-visible circle{fill:#f5411f;stroke:#fff}
+.ic-pins .pin.act text,.ic-pins .pin:focus-visible text{fill:#fff}
+.ic-tip{position:absolute;z-index:10;width:min(270px,80vw);background:#fff;color:var(--ink);padding:14px 16px 15px;box-shadow:0 18px 40px rgba(0,0,0,.45);border-top:4px solid var(--red);font-size:14px;line-height:1.5;pointer-events:none}
+.ic-tip strong{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:19px;line-height:1.05;margin-bottom:6px}
+.ic-legend li{cursor:pointer;transition:transform .2s}
+.ic-legend li.act{transform:translateX(6px)}
+.ic-legend li.act b{background:var(--red);color:#fff;border-color:#fff}
+
 .ic-flag{position:absolute;left:0;right:0;height:14px;z-index:3;background:repeating-conic-gradient(#fff 0 25%,#0b1730 0 50%) 0 0/14px 14px;opacity:.9;pointer-events:none}
 .ic-flag.top{top:0}.ic-flag.bottom{bottom:0}
 .ic-why{padding-block:clamp(64px,7vw,110px)}
@@ -775,9 +787,9 @@ html.mv .reveal .pz-img{overflow:hidden}
 .ic-why-copy .quote{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(21px,1.9vw,28px);line-height:1.2;text-transform:uppercase;display:block;color:#fff;margin-top:20px;padding-left:16px;border-left:4px solid var(--red)}
 .ic-why-visual{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:center}
 .ic-car{width:100%;max-width:330px;height:auto;justify-self:center;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
-.ic-pins circle{fill:#fff;stroke:#f5411f;stroke-width:3}
+.ic-pins circle{fill:#fff;stroke:#f5411f;stroke-width:8}
 .ic-pins text{fill:#0b1730}
-.ic-pins .hot circle{fill:#f5411f;stroke:#fff}.ic-pins .hot text{fill:#fff}
+.ic-pins .hot circle{fill:#f5411f;stroke:#fff;stroke-width:8}.ic-pins .hot text{fill:#fff}
 .ic-pins .pin{transform-box:fill-box;transform-origin:center}
 html.mv .ic-why-visual .pin{opacity:0;transform:scale(.3)}
 html.mv .ic-why-visual.on .pin{opacity:1;transform:none;transition:opacity .4s var(--d),transform .5s cubic-bezier(.3,1.6,.5,1) var(--d)}
@@ -788,7 +800,7 @@ html.mv .ic-why-visual.on .pin{opacity:1;transform:none;transition:opacity .4s v
 .ic-legend span{font-size:14px;line-height:1.4;color:rgba(255,255,255,.75)}
 .ic-legend strong{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:17px;color:#fff}
 @media(max-width:1000px){.ic-why-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.ic-why-visual{grid-template-columns:1fr}.ic-car{max-width:260px}}
+@media(max-width:560px){.ic-why-visual{grid-template-columns:1fr}.ic-car-wrap{max-width:290px}}
 </style>
 </head>
 <body>
@@ -954,37 +966,33 @@ html.mv .ic-why-visual.on .pin{opacity:1;transform:none;transition:opacity .4s v
       <span class="quote">Genau so funktioniert die ONLINE PIT CREW. Du fährst dein Business. Deine Crew sorgt dafür, dass alles sitzt.</span>
     </div>
     <div class="ic-why-visual reveal d1">
-      <svg class="ic-car" viewBox="0 0 420 600" role="img" aria-label="Boxenstopp von oben: Auto mit Positionen der Crew">
-  <defs><pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#0b1730"/><rect width="8" height="8" fill="#fff"/><rect x="8" y="8" width="8" height="8" fill="#fff"/></pattern></defs>
-  <rect x="0" y="0" width="24" height="600" fill="url(#chk)" opacity=".5"/>
-  <line x1="40" y1="0" x2="40" y2="600" stroke="#f5411f" stroke-width="3" stroke-dasharray="14 10"/>
-  <g transform="translate(0,6)">
-    <rect x="118" y="78" width="40" height="86" rx="10" fill="#1b1f2a" stroke="#9aa5bb" stroke-width="2"/><rect x="262" y="78" width="40" height="86" rx="10" fill="#1b1f2a" stroke="#9aa5bb" stroke-width="2"/>
-    <rect x="118" y="400" width="40" height="86" rx="10" fill="#1b1f2a" stroke="#9aa5bb" stroke-width="2"/><rect x="262" y="400" width="40" height="86" rx="10" fill="#1b1f2a" stroke="#9aa5bb" stroke-width="2"/>
-    <path d="M150 60 Q210 20 270 60 L284 120 L284 480 Q284 540 210 548 Q136 540 136 480 L136 120 Z" fill="#12264a" stroke="#fff" stroke-width="3"/>
-    <rect x="196" y="40" width="28" height="508" fill="#f5411f"/>
-    <path d="M160 190 Q210 168 260 190 L254 240 Q210 228 166 240 Z" fill="#2c4a80" stroke="#fff" stroke-width="2"/>
-    <path d="M170 390 Q210 400 250 390 L254 430 Q210 440 166 430 Z" fill="#2c4a80" stroke="#fff" stroke-width="2"/>
-    <circle cx="210" cy="315" r="38" fill="#fff"/><text x="210" y="332" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="900" font-style="italic" font-size="46" fill="#0b1730">27</text>
-  </g>
-  <g class="ic-pins" font-family="Barlow Condensed,Impact,sans-serif" font-weight="900" font-size="22" text-anchor="middle">
-    <g class="pin hot" style="--d:0s"><circle cx="210" cy="250" r="19"/><text x="210" y="258">1</text></g>
-    <g class="pin" style="--d:.15s"><circle cx="70" cy="40" r="19"/><text x="70" y="48">2</text></g>
-    <g class="pin" style="--d:.3s"><circle cx="88" cy="128" r="19"/><text x="88" y="136">3</text></g>
-    <g class="pin" style="--d:.45s"><circle cx="332" cy="128" r="19"/><text x="332" y="136">4</text></g>
-    <g class="pin" style="--d:.6s"><circle cx="88" cy="450" r="19"/><text x="88" y="458">5</text></g>
-    <g class="pin" style="--d:.75s"><circle cx="332" cy="450" r="19"/><text x="332" y="458">6</text></g>
-    <g class="pin" style="--d:.9s"><circle cx="88" cy="345" r="19"/><text x="88" y="353">7</text></g>
+      <div class="ic-car-wrap" id="carWrap">
+<svg class="ic-car" viewBox="0 0 920 1774" role="img" aria-label="Boxenstopp von oben: NASCAR-Auto mit Startnummer 27 und den Positionen der Crew">
+  <defs><pattern id="chk" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#0b1730"/><rect width="12" height="12" fill="#fff"/><rect x="12" y="12" width="12" height="12" fill="#fff"/></pattern></defs>
+  <rect x="0" y="0" width="70" height="1774" fill="rgba(255,255,255,.04)"/>
+  <rect x="70" y="0" width="34" height="1774" fill="#8f9ab0"/><rect x="70" y="0" width="34" height="1774" fill="url(#chk)" opacity=".35"/>
+  <line x1="150" y1="0" x2="150" y2="1774" stroke="#f5411f" stroke-width="7" stroke-dasharray="34 24"/>
+  <image href="/img/pit-car-27.webp" x="200" y="0" width="650" height="1774" preserveAspectRatio="xMidYMid meet"/>
+  <g class="ic-pins" font-family="Barlow Condensed,Impact,sans-serif" font-weight="900" font-size="62" text-anchor="middle">
+    <g class="pin hot" data-k="1" tabindex="0" style="--d:0s"><circle cx="600" cy="965" r="48"/><text x="600" y="986">1</text></g>
+    <g class="pin" data-k="2" tabindex="0" style="--d:.15s"><circle cx="36" cy="880" r="34"/><text x="36" y="900" font-size="44">2</text></g>
+    <g class="pin" data-k="3" tabindex="0" style="--d:.3s"><circle cx="872" cy="1270" r="46"/><text x="872" y="1291">3</text></g>
+    <g class="pin" data-k="4" tabindex="0" style="--d:.45s"><circle cx="186" cy="1270" r="46"/><text x="186" y="1291">4</text></g>
+    <g class="pin" data-k="5" tabindex="0" style="--d:.6s"><circle cx="872" cy="450" r="46"/><text x="872" y="471">5</text></g>
+    <g class="pin" data-k="6" tabindex="0" style="--d:.75s"><circle cx="186" cy="450" r="46"/><text x="186" y="471">6</text></g>
+    <g class="pin" data-k="7" tabindex="0" style="--d:.9s"><circle cx="872" cy="680" r="46"/><text x="872" y="701">7</text></g>
   </g>
 </svg>
+<div class="ic-tip" id="carTip" role="tooltip" hidden></div>
+</div>
       <ol class="ic-legend">
-        <li><b>1</b><span><strong>Fahrer: Du</strong>Du fährst dein Business und triffst die Entscheidungen.</span></li>
-        <li><b>2</b><span><strong>Crew-Chef: Marcel</strong>Ich stelle das Setup ein und bin am Funk an deiner Seite.</span></li>
-        <li><b>3</b><span><strong>Vorne links: Cutter</strong>Schneidet deine Videos.</span></li>
-        <li><b>4</b><span><strong>Vorne rechts: Texter</strong>Liefert Ideen und Skripte.</span></li>
-        <li><b>5</b><span><strong>Hinten links: Webmaster</strong>Hält deine Webseite aktuell.</span></li>
-        <li><b>6</b><span><strong>Hinten rechts: Empfang</strong>Beantwortet deine Anfragen.</span></li>
-        <li><b>7</b><span><strong>Tank: Co-Pilot</strong>Füllt dich jeden Morgen mit Zahlen und Infos auf.</span></li>
+        <li data-k="1"><b>1</b><span><strong>Fahrer: Du</strong>Du fährst dein Business und triffst die Entscheidungen.</span></li>
+        <li data-k="2"><b>2</b><span><strong>Crew-Chef: Marcel</strong>Ich stelle das Setup ein und bin am Funk an deiner Seite.</span></li>
+        <li data-k="3"><b>3</b><span><strong>Vorne links: Cutter</strong>Schneidet deine Videos.</span></li>
+        <li data-k="4"><b>4</b><span><strong>Vorne rechts: Texter</strong>Liefert Ideen und Skripte.</span></li>
+        <li data-k="5"><b>5</b><span><strong>Hinten links: Webmaster</strong>Hält deine Webseite aktuell.</span></li>
+        <li data-k="6"><b>6</b><span><strong>Hinten rechts: Empfang</strong>Beantwortet deine Anfragen.</span></li>
+        <li data-k="7"><b>7</b><span><strong>Tank: Co-Pilot</strong>Füllt dich jeden Morgen mit Zahlen und Infos auf.</span></li>
       </ol>
     </div>
   </div>
@@ -1423,6 +1431,40 @@ if(fine){
  document.getElementById('refPrev').addEventListener('click',()=>step(-1));
  document.getElementById('refNext').addEventListener('click',()=>step(1));
  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});}
+</script>
+<script>
+{const wrap=document.getElementById('carWrap'),tip=document.getElementById('carTip');
+const T={
+1:['Fahrer: Du','Du sitzt am Steuer. Du entscheidest, wohin dein Business fährt, welche Angebote rausgehen und wann Gas gegeben wird. Die Crew hält dir den Rücken frei.','Driver: you','You are behind the wheel. You decide where your business is heading, which offers go out and when to step on the gas. The crew has your back.'],
+2:['Crew-Chef: Marcel','Steht hinter der Boxenmauer und hat das ganze Rennen im Blick. Ich stelle dein Setup ein, plane die Strategie mit dir und bin am Funk, wenn es hakt: per Video-Feedback und im monatlichen Crew-Call.','Crew chief: Marcel','Stands behind the pit wall with the whole race in view. I dial in your setup, plan the strategy with you and I am on the radio when things get stuck: via video feedback and the monthly crew call.'],
+3:['Vorne links: Cutter','Du lädst dein Handyvideo hoch, der Cutter schneidet Versprecher, doppelte Anläufe und Pausen raus. 80 bis 90 Prozent sind danach fertig, den Feinschliff machst du in wenigen Minuten.','Front left: cutter','You upload your phone video, the cutter removes slip-ups, double takes and pauses. 80 to 90 percent is done after that, the final polish takes you a few minutes.'],
+4:['Vorne rechts: Texter','Kennt deinen Betrieb und deine Zielgruppe. Liefert Videoideen, Hooks, fertige Skripte und Posttexte, passend zu deiner Botschaft.','Front right: copywriter','Knows your business and your audience. Delivers video ideas, hooks, finished scripts and post copy that match your message.'],
+5:['Hinten links: Webmaster','Deine Webseite gehört dir. Neues Angebot, neue Öffnungszeiten, neues Foto: Ein Satz an den Webmaster, und die Änderung ist in Minuten online.','Rear left: webmaster','Your website belongs to you. New offer, new opening hours, new photo: one sentence to the webmaster and the change is online within minutes.'],
+6:['Hinten rechts: Empfang','Sammelt deine Anfragen an einem Ort und legt zu jeder sofort einen Antwortentwurf bereit. Du prüfst, passt an und schickst ab. Kein Kunde wartet mehr tagelang.','Rear right: front desk','Collects your inquiries in one place and has a draft reply ready for each one right away. You check, adjust and send. No customer waits for days anymore.'],
+7:['Tank: Co-Pilot','Tankt dich jeden Morgen voll: Briefing mit neuen Anfragen, Terminen, To-dos, Google-Bewertungen, Webseitenbesuchern und Reichweite.','Fuel: co-pilot','Fills you up every morning: a briefing with new inquiries, appointments, to-dos, Google reviews, website visitors and reach.']};
+const pins=[...wrap.querySelectorAll('.pin')],lis=[...document.querySelectorAll('.ic-legend li[data-k]')];
+let cur=null;
+function show(k){
+  const en=document.documentElement.lang==='en',t=T[k];cur=k;
+  tip.innerHTML='<strong></strong><span></span>';tip.firstChild.textContent=en?t[2]:t[0];tip.lastChild.textContent=en?t[3]:t[1];
+  tip.hidden=false;
+  pins.forEach(p=>p.classList.toggle('act',p.dataset.k==k));lis.forEach(l=>l.classList.toggle('act',l.dataset.k==k));
+  const pin=pins.find(p=>p.dataset.k==k),pr=pin.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+  const cx=pr.left+pr.width/2-wr.left,cy=pr.top+pr.height/2-wr.top,tw=tip.offsetWidth,th=tip.offsetHeight;
+  let x=cx<wr.width/2?cx+24:cx-24-tw;x=Math.max(-wr.left+8,Math.min(x,innerWidth-wr.left-tw-8));
+  let y=Math.max(0,Math.min(cy-th/2,wr.height-th));
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hide(){cur=null;tip.hidden=true;pins.forEach(p=>p.classList.remove('act'));lis.forEach(l=>l.classList.remove('act'))}
+const fine=matchMedia('(hover:hover)').matches;
+[...pins,...lis].forEach(el=>{
+  if(fine){el.addEventListener('mouseenter',()=>show(el.dataset.k));el.addEventListener('mouseleave',hide)}
+  el.addEventListener('click',e=>{e.stopPropagation();cur==el.dataset.k?hide():show(el.dataset.k)});
+  el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))show(el.dataset.k)});el.addEventListener('blur',()=>{if(!fine)return;hide()});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el.dataset.k)}});
+});
+document.addEventListener('click',hide);addEventListener('scroll',()=>{if(!fine&&cur)hide()},{passive:true});
+document.addEventListener('langchange',()=>{if(cur)show(cur)});}
 </script>
 </body>
 </html>
