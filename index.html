@@ -677,6 +677,36 @@ html[data-lang="en"] .lang-de{display:none}
 .of-check-s{flex:none}
 .of-check-a{margin-top:6px}
 @media(min-width:901px){.of-check{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 24px}.of-check-a{margin-top:0}}
+
+/* Das bekommst du: Fahrplan-Karten */
+.gb-lead{max-width:720px;color:var(--muted);margin:12px 0 0;line-height:1.6}
+.gb-track{position:relative;height:4px;margin:34px 0 0;background:rgba(11,23,48,.1)}
+.gb-track i{position:absolute;left:0;top:0;bottom:0;width:100%;background:repeating-linear-gradient(90deg,var(--red) 0 28px,transparent 28px 40px)}
+.gb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,24px);margin-top:-2px}
+.gb-card{background:#fff;padding:22px 22px 18px;border-top:4px solid var(--red);box-shadow:0 18px 40px -28px rgba(11,23,48,.45);display:flex;flex-direction:column}
+.gb-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.gb-top svg{width:42px;height:42px}
+.gb-week{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:15px;letter-spacing:.1em;text-transform:uppercase;background:var(--navy);color:#fff;padding:5px 10px;transform:skewX(-10deg)}
+.gb-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(22px,1.9vw,27px);line-height:1;margin:0 0 12px;color:var(--navy)}
+.gb-card ul{list-style:none;margin:0 0 14px;padding:0;flex:1}
+.gb-card li{position:relative;padding:6px 0 6px 22px;font-size:14.5px;line-height:1.45;border-bottom:1px solid rgba(11,23,48,.07)}
+.gb-card li:before{content:"";position:absolute;left:0;top:11px;width:11px;height:6px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
+.gb-crew{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.gb-extra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px}
+.gb-extra-t{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:18px;color:var(--navy);margin-right:6px}
+.gb-chip{background:#fff;border:1px solid rgba(11,23,48,.12);padding:7px 12px;font-size:14px;color:var(--navy)}
+.gb-chip:before{content:"+ ";color:var(--red);font-weight:700}
+.gb-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:28px}
+.gb-cta span{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);font-size:18px}
+@media(max-width:1000px){.gb-grid{grid-template-columns:repeat(2,1fr)}.gb-track{display:none}.gb-grid{margin-top:24px}}
+@media(max-width:600px){.gb-grid{grid-template-columns:1fr}}
+
+/* Beweis: ein Block statt doppelter Überschriften */
+#zuletzt-gebaut>.wrap>.kicker,#zuletzt-gebaut>.wrap>h2,#bisherige-projekte>.wrap>.kicker,#bisherige-projekte>.wrap>h2{display:none}
+.yc-tabs-band{padding-bottom:8px}
+#beweis .yc-panel{padding-top:clamp(22px,3vw,36px)}
+#zuletzt-gebaut .pz-nav{top:clamp(-58px,-4vw,-40px)}
+@media(max-width:560px){#zuletzt-gebaut .pz-nav{margin:0 0 14px}}
 </style>
 <style id="mv-css">
 /* ================= MOTION LAYER (Variante "in Bewegung") ================= */
@@ -754,6 +784,8 @@ html.mv .reveal .pz-img{overflow:hidden}
   .mv-stick{position:static;height:auto;padding:60px 0}
   .mv-sw{opacity:1;transform:none}
 }
+
+#zuletzt-gebaut .pz-nav{position:static;justify-content:flex-end;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -893,28 +925,47 @@ html.mv .reveal .pz-img{overflow:hidden}
 </section>
 
 <!-- EXPERTISE -->
-<section class="band paper pad yc-exp-light" id="expertise">
-  <i class="stars tr"></i>
+<section class="band paper pad gb" id="expertise">
   <div class="wrap">
-    <div class="exp-grid">
-      <div class="exp-head reveal lang-de"><div class="kicker">Das bekommst du</div><h2>Marke. Webseite. Videos.<br><em>Social Media.</em></h2><p class="lead" style="font-size:14.5px">Vier Bausteine, die zusammenspielen. Ob du sie mit deiner ONLINE PIT CREW selbst aufbaust oder ich sie mit dir umsetze, entscheidest du.</p></div>
-      <div class="exp-head reveal lang-en"><div class="kicker">What you get</div><h2>Brand. Website. Videos.<br><em>Social media.</em></h2><p class="lead" style="font-size:14.5px">Four building blocks that work together. Whether you build them yourself with your ONLINE PIT CREW or I build them with you is up to you.</p></div>
-      <div class="exp reveal d1">
-        <svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="12"/><circle cx="32" cy="32" r="3" fill="#f5411f"/><path d="M32 4v14M32 46v14M4 32h14M46 32h14"/></svg>
-        <h3 class="lang-de">Marke &amp; Botschaft</h3><h3 class="lang-en">Brand &amp; Message</h3><p class="lang-de">Marke, Positionierung, Botschaft. Was dich wirklich unterscheidet, warum das für deinen Kunden zählt und wie alles zusammenspielt.</p><p class="lang-en">Brand, positioning, message. What genuinely sets you apart, why that matters to your customer, and how it all works together.</p>
+    <div class="steps-head reveal">
+      <div class="kicker lang-de">Das bekommst du</div><div class="kicker lang-en">What you get</div>
+      <h2 class="lang-de">Marke. Webseite. Videos.<br><em>Social Media.</em></h2><h2 class="lang-en">Brand. Website. Videos.<br><em>Social media.</em></h2>
+      <p class="gb-lead"><span class="lang-de">In 30 Tagen baust du deine ONLINE PIT CREW Woche für Woche auf. Jede Woche endet mit etwas Fertigem, nicht mit Theorie. Und wenn du mal länger brauchst: Dein Zugang läuft nicht ab.</span><span class="lang-en">Over 30 days you build your ONLINE PIT CREW week by week. Every week ends with something finished, not theory. And if you need longer: your access never expires.</span></p>
+    </div>
+    <div class="gb-track" aria-hidden="true"><i></i></div>
+    <div class="gb-grid">
+      <div class="gb-card reveal d0">
+        <div class="gb-top"><span class="gb-week"><span class="lang-de">Woche 1</span><span class="lang-en">Week 1</span></span><svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="12"/><circle cx="32" cy="32" r="3" fill="#f5411f"/><path d="M32 4v14M32 46v14M4 32h14M46 32h14"/></svg></div>
+        <h3><span class="lang-de">Marke &amp; Botschaft</span><span class="lang-en">Brand &amp; Message</span></h3>
+        <ul><li><span class="lang-de">Deine Botschaft in einem Satz</span><span class="lang-en">Your message in one sentence</span></li><li><span class="lang-de">Klar, wen du erreichen willst und warum der bei dir kauft</span><span class="lang-en">Clear who you want to reach and why they buy from you</span></li><li><span class="lang-de">Texte für Webseite und Profile</span><span class="lang-en">Copy for website and profiles</span></li></ul>
+        <p class="gb-crew"><span class="lang-de">Gemeinsam mit mir, dem Crew-Chef</span><span class="lang-en">Together with me, the crew chief</span></p>
       </div>
-      <div class="exp reveal d2">
-        <svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><rect x="5" y="10" width="54" height="42" rx="3"/><path d="M5 21h54"/><circle cx="12" cy="15.5" r="1.6" fill="#f5411f"/><circle cx="18" cy="15.5" r="1.6" fill="#f5411f"/><path d="M14 31h22M14 39h14"/><rect x="40" y="29" width="12" height="14"/></svg>
-        <h3 class="lang-de">Webseite</h3><h3 class="lang-en">Website</h3><p class="lang-de">Eine Seite, die erklärt, was du anbietest und warum man bei dir kauft. Und die du danach selbst ändern kannst, ohne Agentur.</p><p class="lang-en">A site that explains what you offer and why people buy from you. And one you can change yourself afterwards, without an agency.</p>
+      <div class="gb-card reveal d1">
+        <div class="gb-top"><span class="gb-week"><span class="lang-de">Woche 2</span><span class="lang-en">Week 2</span></span><svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><rect x="5" y="10" width="54" height="42" rx="3"/><path d="M5 21h54"/><circle cx="12" cy="15.5" r="1.6" fill="#f5411f"/><circle cx="18" cy="15.5" r="1.6" fill="#f5411f"/><path d="M14 31h22M14 39h14"/><rect x="40" y="29" width="12" height="14"/></svg></div>
+        <h3><span class="lang-de">Webseite</span><span class="lang-en">Website</span></h3>
+        <ul><li><span class="lang-de">Deine eigene Webseite geht online</span><span class="lang-en">Your own website goes live</span></li><li><span class="lang-de">Änderungen mit einem Satz an den Webmaster</span><span class="lang-en">Changes with one sentence to the webmaster</span></li><li><span class="lang-de">Gehört dir, nicht der Agentur</span><span class="lang-en">It&#39;s yours, not the agency&#39;s</span></li></ul>
+        <p class="gb-crew"><span class="lang-de">Crew: Webmaster</span><span class="lang-en">Crew: webmaster</span></p>
       </div>
-      <div class="exp reveal d3">
-        <svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><rect x="4" y="16" width="40" height="32" rx="3"/><path d="M44 27l16-9v28l-16-9z"/><path d="M19 25v14l11-7z" fill="#f5411f"/></svg>
-        <h3 class="lang-de">Videos</h3><h3 class="lang-en">Videos</h3><p class="lang-de">Kamera-Setup, Skripte und Schnitt mit KI. Zwei Minuten filmen, der Rest läuft über deine Crew.</p><p class="lang-en">Camera setup, scripts and AI-assisted editing. Film for two minutes, your crew handles the rest.</p>
+      <div class="gb-card reveal d2">
+        <div class="gb-top"><span class="gb-week"><span class="lang-de">Woche 3</span><span class="lang-en">Week 3</span></span><svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><rect x="4" y="16" width="40" height="32" rx="3"/><path d="M44 27l16-9v28l-16-9z"/><path d="M19 25v14l11-7z" fill="#f5411f"/></svg></div>
+        <h3><span class="lang-de">Videos</span><span class="lang-en">Videos</span></h3>
+        <ul><li><span class="lang-de">Kamera-Setup und fertige Skripte</span><span class="lang-en">Camera setup and ready-made scripts</span></li><li><span class="lang-de">Handyvideo hochladen, der Cutter schneidet Versprecher und Pausen raus</span><span class="lang-en">Upload a phone video, the editor cuts slips and pauses</span></li><li><span class="lang-de">80 bis 90 Prozent sind danach fertig</span><span class="lang-en">80 to 90 percent done afterwards</span></li></ul>
+        <p class="gb-crew"><span class="lang-de">Crew: Cutter &amp; Texter</span><span class="lang-en">Crew: editor &amp; copywriter</span></p>
       </div>
-      <div class="exp reveal d3">
-        <svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><rect x="16" y="4" width="32" height="56" rx="5"/><path d="M28 52h8"/><path d="M32 33s-8-5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 40 23c0 5-8 10-8 10z" fill="#f5411f" stroke="none"/></svg>
-        <h3 class="lang-de">Social Media</h3><h3 class="lang-en">Social Media</h3><p class="lang-de">Ideen, Posts und ein Wochenplan, den dein Team im Alltag schafft. Klare Linie statt wahllosem Posten.</p><p class="lang-en">Ideas, posts and a weekly plan your team can manage day to day. A clear line instead of random posting.</p>
+      <div class="gb-card reveal d3">
+        <div class="gb-top"><span class="gb-week"><span class="lang-de">Woche 4</span><span class="lang-en">Week 4</span></span><svg viewBox="0 0 64 64" fill="none" stroke="#f5411f" stroke-width="3.5"><rect x="16" y="4" width="32" height="56" rx="5"/><path d="M28 52h8"/><path d="M32 33s-8-5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 40 23c0 5-8 10-8 10z" fill="#f5411f" stroke="none"/></svg></div>
+        <h3><span class="lang-de">Social Media &amp; Alltag</span><span class="lang-en">Social Media &amp; Routine</span></h3>
+        <ul><li><span class="lang-de">Ideen und Wochenplan für deine Posts</span><span class="lang-en">Ideas and a weekly plan for your posts</span></li><li><span class="lang-de">Zu jeder Anfrage ein Antwortentwurf</span><span class="lang-en">A reply draft for every inquiry</span></li><li><span class="lang-de">Jeden Morgen dein Briefing mit Zahlen</span><span class="lang-en">Your briefing with numbers every morning</span></li></ul>
+        <p class="gb-crew"><span class="lang-de">Crew: Texter, Empfang &amp; Co-Pilot</span><span class="lang-en">Crew: copywriter, front desk &amp; co-pilot</span></p>
       </div>
+    </div>
+    <div class="gb-extra reveal">
+      <span class="gb-extra-t"><span class="lang-de">Und dazu</span><span class="lang-en">Plus</span></span>
+      <span class="gb-chip"><span class="lang-de">Plan für dein Team</span><span class="lang-en">Plan for your team</span></span><span class="gb-chip"><span class="lang-de">Crew-Call jeden Monat</span><span class="lang-en">Monthly crew call</span></span><span class="gb-chip"><span class="lang-de">Neue Crew-Mitglieder ohne Aufpreis</span><span class="lang-en">New crew members at no extra cost</span></span><span class="gb-chip"><span class="lang-de">Zugang ohne Zeitlimit</span><span class="lang-en">Access with no time limit</span></span>
+    </div>
+    <div class="gb-cta reveal">
+      <a href="#angebot" class="btn"><span class="lang-de">Zum Angebot</span><span class="lang-en">See the offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
+      <span><span class="lang-de">Am Ende von Woche 4 läuft deine Crew im Alltag mit.</span><span class="lang-en">By the end of week 4 your crew runs alongside your daily work.</span></span>
     </div>
   </div>
 </section>
@@ -1038,7 +1089,7 @@ html.mv .reveal .pz-img{overflow:hidden}
 
 <!-- BEWEIS: Was ich gebaut habe -->
 <div id="beweis" class="yc-proof">
-<section class="band paper yc-tabs-band">
+<section class="band navy yc-tabs-band" id="beweisHead">
   <div class="wrap">
     <div class="kicker lang-de">Der Beweis</div><div class="kicker lang-en">The proof</div>
     <h2 class="lang-de">Nicht erzählt. <em>Gebaut.</em></h2><h2 class="lang-en">Not talked about. <em>Built.</em></h2>
@@ -1705,6 +1756,9 @@ function sync(){var bs=d.children;if(!bs.length)return;var max=g.scrollWidth-g.c
 g.addEventListener('scroll',function(){requestAnimationFrame(sync)},{passive:true});window.addEventListener('resize',build);build();
 document.querySelectorAll('.yc-tabs button').forEach(function(b){b.addEventListener('click',function(){setTimeout(build,50)})});
 })();
+</script>
+<script>
+(function(){var head=document.getElementById('beweisHead');if(!head)return;function sync(){var p=document.querySelector('#beweis .yc-panel:not([hidden])');if(!p)return;var n=p.classList.contains('navy');head.classList.toggle('navy',n);head.classList.toggle('paper',!n)}document.querySelectorAll('.yc-tabs button').forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0)})});sync()})();
 </script>
 </body>
 </html>
