@@ -512,6 +512,7 @@ html[data-lang="en"] .lang-de{display:none}
 .pc-k{grid-row:span 2;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:15px;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:var(--red);padding:6px 12px;transform:skewX(-9deg)}
 .pc-t{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:clamp(30px,3.4vw,50px);line-height:1;text-transform:uppercase}
 .pc-txt p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.92);max-width:62ch}
+.pc-flag{position:absolute;left:0;top:0;bottom:0;width:18px;background:repeating-conic-gradient(#fff 0 25%,#0b1730 0 50%) 0 0/18px 18px;z-index:2}@media(max-width:620px){.pc-flag{width:12px;background-size:12px 12px}}
 .pc-teaser .btn{background:var(--navy)}
 .pc-teaser .btn:hover{background:#000}
 @media(max-width:620px){.pc-txt{grid-template-columns:1fr}.pc-k{grid-row:auto;justify-self:start}}
@@ -671,6 +672,7 @@ html.mv .reveal .pz-img{overflow:hidden}
 
 <!-- ONLINE PIT CREW Teaser -->
 <section class="band pc-teaser" aria-label="ONLINE PIT CREW">
+  <i class="pc-flag"></i>
   <div class="wrap pc-in">
     <div class="pc-txt">
       <div class="pc-k"><span class="lang-de">Neu</span><span class="lang-en">New</span></div>
