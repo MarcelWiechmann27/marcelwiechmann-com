@@ -694,8 +694,19 @@ html[data-lang="en"] .lang-de{display:none}
 .gb-crew{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
 .gb-extra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px}
 .gb-extra-t{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:18px;color:var(--navy);margin-right:6px}
-.gb-chip{background:#fff;border:1px solid rgba(11,23,48,.12);padding:7px 12px;font-size:14px;color:var(--navy)}
-.gb-chip:before{content:"+ ";color:var(--red);font-weight:700}
+.gb-chip{background:#fff;border:1px solid rgba(11,23,48,.12);padding:7px 10px 7px 12px;font:inherit;font-size:14px;color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.gb-chip:hover,.gb-chip:focus-visible{border-color:var(--red);transform:translateY(-2px);box-shadow:0 6px 16px rgba(11,23,48,.1);outline:none}
+.gb-chip i{font-style:normal;font-weight:800;font-family:Georgia,serif;font-size:11px;width:17px;height:17px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:background .2s}
+.gb-chip:hover i{background:var(--red)}
+.chip-modal{position:fixed;inset:0;z-index:9999;background:rgba(11,23,48,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
+.chip-modal[hidden]{display:none}
+.chip-box{position:relative;background:#fff;max-width:460px;width:100%;padding:34px 30px 28px;border-top:5px solid var(--red);box-shadow:0 30px 70px rgba(0,0,0,.35);animation:chipIn .25s ease}
+@keyframes chipIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip-box h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(26px,3vw,32px);line-height:1;color:var(--navy);margin:6px 0 14px}
+.chip-box p{font-size:16px;line-height:1.6;color:#3a4458;margin:0 0 22px}
+.chip-x{position:absolute;top:10px;right:12px;width:38px;height:38px;border:0;background:none;font-size:30px;line-height:1;color:var(--navy);cursor:pointer}
+.chip-x:hover{color:var(--red)}
+.chip-ok{border:0;cursor:pointer;font:inherit}
 .gb-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:28px}
 .gb-cta span{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);font-size:18px}
 @media(max-width:1000px){.gb-grid{grid-template-columns:repeat(2,1fr)}.gb-track{display:none}.gb-grid{margin-top:24px}}
@@ -1017,7 +1028,7 @@ html.mv .reveal .pz-img{overflow:hidden}
     </div>
     <div class="gb-extra reveal">
       <span class="gb-extra-t"><span class="lang-de">Und dazu</span><span class="lang-en">Plus</span></span>
-      <span class="gb-chip"><span class="lang-de">Plan für dein Team</span><span class="lang-en">Plan for your team</span></span><span class="gb-chip"><span class="lang-de">Crew-Call jeden Monat</span><span class="lang-en">Monthly crew call</span></span><span class="gb-chip"><span class="lang-de">Neue Crew-Mitglieder ohne Aufpreis</span><span class="lang-en">New crew members at no extra cost</span></span><span class="gb-chip"><span class="lang-de">Zugang ohne Zeitlimit</span><span class="lang-en">Access with no time limit</span></span>
+      <button type="button" class="gb-chip" data-chip="team" aria-haspopup="dialog"><span class="lang-de">Plan für dein Team</span><span class="lang-en">Plan for your team</span><i aria-hidden="true">i</i></button><button type="button" class="gb-chip" data-chip="call" aria-haspopup="dialog"><span class="lang-de">Crew-Call jeden Monat</span><span class="lang-en">Monthly crew call</span><i aria-hidden="true">i</i></button><button type="button" class="gb-chip" data-chip="neu" aria-haspopup="dialog"><span class="lang-de">Neue Crew-Mitglieder ohne Aufpreis</span><span class="lang-en">New crew members at no extra cost</span><i aria-hidden="true">i</i></button><button type="button" class="gb-chip" data-chip="zugang" aria-haspopup="dialog"><span class="lang-de">Zugang ohne Zeitlimit</span><span class="lang-en">Access with no time limit</span><i aria-hidden="true">i</i></button>
     </div>
     <div class="gb-cta reveal">
       <a href="#angebot" class="btn"><span class="lang-de">Zum Angebot</span><span class="lang-en">See the offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
@@ -1828,5 +1839,13 @@ document.querySelectorAll('.yc-tabs button').forEach(function(b){b.addEventListe
 <script>
 (function(){try{var p=new URLSearchParams(location.search).get('thema');if(p==='pitcrew'){var c=document.querySelector('#anfrage input[value="ONLINE PIT CREW"]');if(c)c.checked=true}}catch(e){}})();
 </script>
+<div class="chip-modal" id="chipModal" role="dialog" aria-modal="true" aria-labelledby="chipTitle" hidden><div class="chip-box"><button type="button" class="chip-x" aria-label="Schließen">&times;</button><div class="chip-pane" data-pane="team" hidden><div class="kicker"><span class="lang-de">Und dazu</span><span class="lang-en">Plus</span></div><h3><span class="lang-de">Plan für dein Team</span><span class="lang-en">Plan for your team</span></h3><p><span class="lang-de">Wer macht was? Wir legen die Aufgaben fest, damit deine Crew nach zwei Wochen nicht verstaubt.</span><span class="lang-en">Who does what? We set the tasks so your crew doesn't gather dust after two weeks.</span></p></div><div class="chip-pane" data-pane="call" hidden><div class="kicker"><span class="lang-de">Und dazu</span><span class="lang-en">Plus</span></div><h3><span class="lang-de">Crew-Call jeden Monat</span><span class="lang-en">Monthly crew call</span></h3><p><span class="lang-de">Einmal im Monat schaue ich mir deinen Stand an, und du siehst, was andere Betriebe bauen. Hängst du zwischendurch, schickst du mir deinen Stand und bekommst eine kurze Video-Erklärung.</span><span class="lang-en">Once a month I look at where you stand, and you see what other businesses are building. If you get stuck in between, send me your progress and get a short video explanation.</span></p></div><div class="chip-pane" data-pane="neu" hidden><div class="kicker"><span class="lang-de">Und dazu</span><span class="lang-en">Plus</span></div><h3><span class="lang-de">Neue Crew-Mitglieder ohne Aufpreis</span><span class="lang-en">New crew members at no extra cost</span></h3><p><span class="lang-de">Neue KI-Helfer kommen laufend dazu. Du bekommst sie ohne Aufpreis, deine Crew wächst mit.</span><span class="lang-en">New AI helpers are added all the time. You get them at no extra cost, your crew grows with you.</span></p></div><div class="chip-pane" data-pane="zugang" hidden><div class="kicker"><span class="lang-de">Und dazu</span><span class="lang-en">Plus</span></div><h3><span class="lang-de">Zugang ohne Zeitlimit</span><span class="lang-en">Access with no time limit</span></h3><p><span class="lang-de">Wenn du mal länger brauchst: Dein Zugang läuft nicht ab. Webseite, Cockpit, Crew und Wissen gehören dir, auch wenn wir längst nicht mehr zusammenarbeiten.</span><span class="lang-en">If you need longer: your access never expires. Website, cockpit, crew and know-how are yours, even long after we stop working together.</span></p></div><button type="button" class="btn chip-ok"><span class="lang-de">Verstanden, schließen</span><span class="lang-en">Got it, close</span></button></div></div>
+<script>(function(){var m=document.getElementById('chipModal');if(!m)return;var last=null;
+function open(k){last=document.activeElement;m.querySelectorAll('.chip-pane').forEach(function(p){p.hidden=p.dataset.pane!==k});m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.chip-x').focus()}
+function close(){m.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+document.querySelectorAll('.gb-chip[data-chip]').forEach(function(c){c.addEventListener('click',function(){open(c.dataset.chip)})});
+m.querySelector('.chip-x').onclick=close;m.querySelector('.chip-ok').onclick=close;
+m.addEventListener('click',function(e){if(e.target===m)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()})})();</script>
 </body>
 </html>
